@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini AI Chatbot with Photo Scanning</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="header-buttons">
+                <button class="header-btn" id="contactBtn">Contact Us</button>
+                <button class="header-btn" id="copyrightBtn">Copyright</button>
+            </div>
+            <div class="chat-title">
+                <div class="llama-icon">🤖</div>
+                Gemini AI Chat with Photo Scanning
+            </div>
+            <div class="chat-subtitle">Text extraction & image analysis powered by Google Gemini AI</div>
+        </div>
+
+        <div class="api-config">
+            <div class="config-row">
+                <div class="config-group">
+                    <label class="config-label">Model:</label>
+                    <select id="modelSelect" class="config-select">
+                        <option value="gemini-1.5-flash">Gemini 1.5 Flash (Legacy)</option>
+                        <option value="gemini-2.0-flash" selected>Gemini 2.0 Flash (Recommended)</option>
+                        <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                        <option value="gemini-1.5-pro">Gemini 1.5 Pro (Legacy)</option>
+                    </select>
+                </div>
+                <div class="config-group">
+                    <label class="config-label">API Key:</label>
+                    <input type="password" id="apiKey" class="config-input" 
+                           placeholder="Enter your API key"
+                           value="AIzaSyA-9Jxh9OERT70925Slw3HdktWNYeqj2No">
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-messages scrollbar-hidden" id="chatMessages">
+            <div class="welcome-message">
+                <div class="welcome-title">Welcome to Gemini AI Chat with Photo Scanning! 📸</div>
+                <p>Your API key is configured. Using <strong>Gemini 2.0 Flash</strong> model by default.</p>
+                <p>✨ <strong>New Features:</strong></p>
+                <p>📷 Upload photos to extract text (OCR)</p>
+                <p>🎨 Analyze anime images and artwork</p>
+                <p>🔍 Get detailed descriptions of any image</p>
+                <p>Click the camera icon to upload images!</p>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <div id="imagePreview" class="preview-container" style="display: none;">
+                <img id="previewImage" class="image-preview" alt="Preview">
+                <button id="removeImage" class="remove-image">×</button>
+            </div>
+            <textarea id="messageInput" class="chat-input" 
+                      placeholder="Type your message or upload an image..." 
+                      rows="1"></textarea>
+            <div class="input-actions">
+                <button id="photoButton" class="action-button photo-button" title="Upload Image">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <circle cx="9" cy="9" r="2"/>
+                        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                    </svg>
+                </button>
+                <button id="sendButton" class="action-button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m22 2-7 20-4-9-9-4z"/>
+                        <path d="M22 2 11 13"/>
+                    </svg>
+                </button>
+            </div>
+            <input type="file" id="fileInput" class="file-input" accept="image/*">
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#" class="footer-link" id="footerContact">Contact</a>
+                <a href="#" class="footer-link" id="footerCopyright">Copyright</a>
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+            </div>
+            <div>© 2025 Hemanth Kumar. All rights reserved. | Made with ❤️ using Gemini API</div>
+        </div>
+    </div>
+
+    <!-- Contact Us Modal -->
+    <div id="contactModal" class="contact-modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">📞 Contact Us</h3>
+                <button class="modal-close" id="contactClose">&times;</button>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-details">
+                        <h4>Email Support</h4>
+                        <p><a href="hemanthanamala110@gmail.com" class="contact-link">hemanthanamala110@gmail.com</a></p>
+                        <p>For technical support and general inquiries</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div class="contact-details">
+                        <h4>Live Chat</h4>
+                        <p><a href="#" class="contact-link">Start Live Chat</a></p>
+                        <p>Available 24/7 for instant assistance</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">🐦</div>
+                    <div class="contact-details">
+                        <h4>Social Media</h4>
+                        <p><a href="hemanthanamala110@gmail.com" class="contact-link">hemanthanamala110@gmail.com</a></p>
+                        <p>Follow us for updates and tips</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">🌐</div>
+                    <div class="contact-details">
+                        <h4>Website</h4>
+                        <p><a href="https://geminiai-chat.com" class="contact-link">geminiai-chat.com</a></p>
+                        <p> portfolio Website: <a href="https://modified-portfoilo-hemanth1.vercel.app/">portfoilo-hemanth1</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h4>Address</h4>
+                        <p>AI Innovation Center<br>
+                        Gandhi Nagar, Nuzvid, Andhra Pradesh.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright Modal -->
+    <div id="copyrightModal" class="copyright-modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">©️ Copyright & Legal Information</h3>
+                <button class="modal-close" id="copyrightClose">&times;</button>
+            </div>
+            <div class="copyright-content">
+                <div class="copyright-section">
+                    <h4>🔒 Copyright Notice</h4>
+                    <p>© 2025 Hemanth Kumar. All rights reserved. This Gemini AI Chatbot application and its documentation are protected by copyright law and international treaties.</p>
+                </div>
+
+                <div class="copyright-section">
+                    <h4>👨‍💻 Developer Information</h4>
+                    <p><strong>Created by:</strong> Hemanth Kumar</p>
+                    <p><strong>Year:</strong> 2025</p>
+                    <p><strong>Technology:</strong> Built using Google Gemini API</p>
+                    <p><strong>Purpose:</strong> AI-powered chatbot with photo scanning and text extraction capabilities</p>
+                </div>
+
+                <div class="copyright-section">
+                    <h4>⚖️ License & Usage</h4>
+                    <p><strong>Personal Use:</strong> This application is provided for personal, non-commercial use only.</p>
+                    <p><strong>Commercial Use:</strong> Commercial licensing available upon request. Contact us for enterprise solutions.</p>
+                    <p><strong>Redistribution:</strong> Redistribution or modification of this software without explicit permission is prohibited.</p>
+                </div>
+
+                <div class="copyright-section">
+                    <h4>🤖 Third-Party Services</h4>
+                    <p><strong>Google Gemini AI API:</strong> This application is built using Google's Gemini AI API. Usage is subject to Google's terms of service and API usage policies.</p>
+                    <p><strong>Developer:</strong> Hemanth Kumar utilizes the Gemini API to provide AI-powered conversations and image analysis.</p>
+                    <p><strong>API Keys:</strong> Users are responsible for their own Gemini API keys and associated costs.</p>
+                </div>
+
+                <div class="copyright-section">
+                    <h4>🛡️ Disclaimer</h4>
+                    <p>This software is provided "as is" without warranty of any kind. The developers are not responsible for any damages arising from the use of this application.</p>
+                </div>
+
+                <div class="copyright-section">
+                    <h4>📋 Open Source Components</h4>
+                    <p>This project may include open-source components. All third-party licenses are respected and acknowledged.</p>
+                </div>
+
+                <div class="copyright-section">
+                    <h4>📞 Legal Contact</h4>
+                    <p>For legal inquiries, copyright concerns, or licensing questions regarding this Hemanth Kumar creation:</p>
+                    <p><strong>Email:</strong> <a href="mailto:legal@geminiai-chat.com" class="contact-link">legal@geminiai-chat.com</a></p>
+                    <p><strong>Developer:</strong> Hemanth Kumar</p>
+                    <p><strong>Project:</strong> Gemini AI Chatbot with Photo Scanning (2025)</p>
+                </div>
+
+                <div class="copyright-section">
+                    <h4>🔄 Updates</h4>
+                    <p>This copyright notice was last updated in 2025. Hemanth Kumar reserves the right to update these terms at any time.</p>
+                    <p><strong>Version:</strong> Gemini AI Chatbot v1.0 (2025)</p>
+                    <p><strong>Built with:</strong> HTML5, CSS3, JavaScript, and Google Gemini API</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+    <script src="./script.js"></script>
+</body>
+</html>
